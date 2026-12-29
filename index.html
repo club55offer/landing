@@ -5,17 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>55Club · AI Bot</title>
 
-<!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-<!-- Google Font -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
 
   body {
-    background: #150404;
+    background: #f5f7fa;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -24,238 +21,116 @@
     overflow-x: hidden;
   }
 
-  /* ---------------- CARD ---------------- */
   .card {
     width: 100%;
-    max-width: 390px;
-    background: linear-gradient(160deg, #e53935 0%, #b71c1c 55%, #7f0000 100%);
-    border-radius: 30px;
-    padding: 30px 24px 26px;
-    color: #fff;
-    text-align: center;
-    position: relative;
+    max-width: 400px;
+    background: #ffffff;
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow:
-      0 25px 55px rgba(0,0,0,0.65),
-      0 0 0 1px rgba(255,255,255,0.12) inset,
-      0 0 60px rgba(255,40,40,0.25);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04);
+    position: relative;
   }
 
-  /* subtle radial glow */
-  .card::before {
+  .card-header {
+    background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+    padding: 26px 24px 22px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::after {
     content:"";
     position:absolute;
-    top:-55%; left:-30%;
-    width:160%; height:160%;
-    background: radial-gradient(circle at 40% 30%, rgba(255,190,190,0.22), transparent 60%);
+    top:-60%; right:-20%;
+    width:180px; height:180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
     pointer-events:none;
   }
 
-  /* ---------------- LOGO ---------------- */
   .logo {
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,0.28);
-    border: 2px solid rgba(255,255,255,0.45);
-    border-radius: 22px;
-    padding: 12px 30px;
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-  }
-
-  .logo .num {
-    font-size: 2.7rem;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -1.5px;
-    color: #fff;
-    text-shadow: 0 3px 10px rgba(0,0,0,0.45);
-  }
-
-  .logo .club {
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: #fff;
-    margin-top: 3px;
-  }
-
-  /* ---------------- TITLE ---------------- */
-  .title {
-    font-size: 1.55rem;
-    font-weight: 800;
-    line-height: 1.25;
-    margin-bottom: 6px;
-    position: relative;
-    z-index: 2;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
-  }
-
-  .subtitle {
-    display: inline-flex;
-    align-items: center;
     gap: 8px;
-    background: rgba(0,0,0,0.28);
-    border: 1px solid rgba(255,255,255,0.18);
-    padding: 6px 16px;
-    border-radius: 40px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 22px;
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 14px;
+    padding: 8px 18px;
+    margin-bottom: 14px;
     position: relative;
     z-index: 2;
   }
 
-  .subtitle i {
-    color: #4fc3f7;
-    font-size: 1rem;
-  }
+  .logo .num { font-size: 1.7rem; font-weight: 900; line-height: 1; letter-spacing: -1px; color: #fff; }
+  .logo .club { font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; }
 
-  /* ---------------- URGENCY / TIMER STRIP ---------------- */
+  .title { font-size: 1.45rem; font-weight: 800; line-height: 1.2; position: relative; z-index: 2; }
+  .subtitle {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; font-weight: 500; opacity: 0.92; margin-top: 6px; position: relative; z-index: 2;
+  }
+  .subtitle i { color: #fff; }
+
+  .card-body { padding: 22px 22px 24px; }
+
   .claim-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: rgba(0,0,0,0.32);
-    border: 1px solid rgba(255,215,0,0.35);
-    border-radius: 18px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-    position: relative;
-    z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff5f5; border: 1.5px solid #ffcdd2; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 18px;
     animation: pulseBorder 1.8s infinite;
   }
-
   @keyframes pulseBorder {
-    0%,100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.25); }
-    50% { box-shadow: 0 0 22px 3px rgba(255,215,0,0.55); }
+    0%,100% { box-shadow: 0 0 0 0 rgba(229,57,53,0.15); }
+    50% { box-shadow: 0 0 0 5px rgba(229,57,53,0.06); }
   }
 
   .claim-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    text-align: left;
-    line-height: 1.25;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 700; color: #c62828; text-align: left; line-height: 1.25;
   }
-
-  .claim-left i {
-    color: #ffd54f;
-    font-size: 1.15rem;
-    animation: shake 1.2s infinite;
-  }
-
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-2px); }
-    75% { transform: translateX(2px); }
-  }
-
-  .claim-left small {
-    display: block;
-    font-size: 0.68rem;
-    font-weight: 500;
-    opacity: 0.85;
-    margin-top: 2px;
-    letter-spacing: 0.3px;
-  }
+  .claim-left i { color: #e53935; font-size: 1.05rem; }
+  .claim-left small { display: block; font-size: 0.66rem; font-weight: 500; color: #9e9e9e; margin-top: 2px; }
 
   .timer {
-    font-size: 1.25rem;
-    font-weight: 900;
-    color: #ffd966;
-    background: rgba(0,0,0,0.45);
-    padding: 6px 14px;
-    border-radius: 14px;
-    min-width: 64px;
-    text-align: center;
-    letter-spacing: 0.5px;
-    text-shadow: 0 0 10px rgba(255,215,0,0.7);
+    font-size: 1.2rem; font-weight: 900; color: #e53935; background: #fff;
+    border: 1.5px solid #ffcdd2; padding: 5px 12px; border-radius: 10px;
+    min-width: 58px; text-align: center;
   }
 
-  /* ---------------- FEATURES ---------------- */
-  .features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 22px;
-    position: relative;
-    z-index: 2;
-  }
-
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
   .feat {
-    background: rgba(0,0,0,0.22);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 14px;
-    padding: 10px 4px;
-    font-size: 0.68rem;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
+    background: #fafafa; border: 1px solid #eee; border-radius: 12px;
+    padding: 11px 4px; font-size: 0.66rem; font-weight: 600; color: #424242;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
+  .feat i { font-size: 1rem; color: #e53935; }
 
-  .feat i {
-    font-size: 1rem;
-    color: #ffd54f;
-  }
-
-  /* ---------------- BUTTON ---------------- */
   .btn {
     width: 100%;
-    background: #fff;
-    color: #b71c1c;
-    border: none;
-    border-radius: 60px;
-    padding: 17px 20px;
-    font-size: 1.1rem;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+    color: #fff; border: none; border-radius: 60px; padding: 16px 20px;
+    font-size: 1.02rem; font-weight: 800; letter-spacing: 0.3px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    box-shadow: 0 8px 22px rgba(229,57,53,0.35);
     transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
   }
-
-  .btn i { font-size: 1rem; }
-
-  .btn:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+  .btn i { font-size: 0.95rem; }
+  .btn:hover { box-shadow: 0 10px 28px rgba(229,57,53,0.45); }
   .btn:active { transform: scale(0.97); }
   .btn:disabled { opacity: 0.75; cursor: wait; transform: scale(0.98); }
 
-  /* ---------------- FOOTER ---------------- */
   .footer {
-    margin-top: 18px;
-    font-size: 0.68rem;
-    letter-spacing: 0.4px;
-    opacity: 0.8;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-    gap: 14px;
+    margin-top: 16px; font-size: 0.66rem; letter-spacing: 0.3px; color: #9e9e9e;
+    display: flex; justify-content: center; gap: 14px;
   }
-
   .footer span { display: inline-flex; align-items: center; gap: 4px; }
-  .footer i { color: #ffd54f; font-size: 0.7rem; }
+  .footer i { color: #e53935; font-size: 0.68rem; }
 </style>
 </head>
 
- <!-- Meta Pixel Code -->
+<!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -272,52 +147,50 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1189785650199707&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
- 
+
 <body>
 
   <div class="card">
-
-    <!-- LOGO -->
-    <div class="logo">
-      <div class="num">55</div>
-      <div class="club">Club</div>
-    </div>
-
-    <!-- TITLE -->
-    <div class="title">AI Navigator</div>
-    <div class="subtitle">
-      <i class="fa-brands fa-telegram"></i> Telegram Bot
-    </div>
-
-    <!-- URGENCY / TIMER -->
-    <div class="claim-strip">
-      <div class="claim-left">
-        <i class="fa-solid fa-bolt"></i>
-        <div>
-          Claim within
-          <small>Hurry! Offer expires soon</small>
-        </div>
+    <div class="card-header">
+      <div class="logo">
+        <div class="num">55</div>
+        <div class="club">Club</div>
       </div>
-      <div class="timer" id="timerVal">10s</div>
+      <div class="title">AI Navigator</div>
+      <div class="subtitle">
+        <i class="fa-brands fa-telegram"></i> Telegram Bot
+      </div>
     </div>
 
-    <!-- FEATURES -->
-    <div class="features">
-      <div class="feat"><i class="fa-solid fa-bolt"></i> Fast</div>
-      <div class="feat"><i class="fa-solid fa-shield-halved"></i> Secure</div>
-      <div class="feat"><i class="fa-solid fa-robot"></i> AI Smart</div>
-    </div>
+    <div class="card-body">
 
-    <!-- BUTTON -->
-    <button class="btn" id="joinBtn">
-      <i class="fa-solid fa-arrow-right-to-bracket"></i> Get Access Now
-    </button>
+      <div class="claim-strip">
+        <div class="claim-left">
+          <i class="fa-solid fa-bolt"></i>
+          <div>
+            Claim within
+            <small>Hurry! Offer expires soon</small>
+          </div>
+        </div>
+        <div class="timer" id="timerVal">10s</div>
+      </div>
 
-    <!-- FOOTER -->
-    <div class="footer">
-      <span><i class="fa-solid fa-lock"></i> Secure</span>
-      <span><i class="fa-solid fa-bolt"></i> Fast</span>
-      <span><i class="fa-solid fa-robot"></i> AI-powered</span>
+      <div class="features">
+        <div class="feat"><i class="fa-solid fa-bolt"></i> Fast</div>
+        <div class="feat"><i class="fa-solid fa-shield-halved"></i> Secure</div>
+        <div class="feat"><i class="fa-solid fa-robot"></i> AI Smart</div>
+      </div>
+
+      <button class="btn" id="joinBtn">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Get Access Now
+      </button>
+
+      <div class="footer">
+        <span><i class="fa-solid fa-lock"></i> Secure</span>
+        <span><i class="fa-solid fa-bolt"></i> Fast</span>
+        <span><i class="fa-solid fa-robot"></i> AI-powered</span>
+      </div>
+
     </div>
   </div>
 
@@ -328,17 +201,7 @@ src="https://www.facebook.com/tr?id=1189785650199707&ev=PageView&noscript=1"
 
     // ---------- 10s countdown (visual urgency only, button stays active) ----------
     let secondsLeft = 10;
-    let autoClicked = false;
-
-    function renderTimer() {
-      timerVal.textContent = secondsLeft + 's';
-      // color shift as time runs out
-      if (secondsLeft <= 3) {
-        timerVal.style.color = '#ff5252';
-      } else {
-        timerVal.style.color = '#ffd966';
-      }
-    }
+    function renderTimer() { timerVal.textContent = secondsLeft + 's'; }
     renderTimer();
 
     const timerInterval = setInterval(() => {
@@ -347,10 +210,6 @@ src="https://www.facebook.com/tr?id=1189785650199707&ev=PageView&noscript=1"
       if (secondsLeft <= 0) {
         clearInterval(timerInterval);
         timerVal.textContent = '0s';
-        if (!autoClicked) {
-          autoClicked = true;
-          // joinBtn.click();
-        }
       }
     }, 1000);
 
@@ -387,6 +246,16 @@ src="https://www.facebook.com/tr?id=1189785650199707&ev=PageView&noscript=1"
 
       const userIP = sessionStorage.getItem('user_ip') || 'UNKNOWN_IP';
 
+      // Helper: go to page 2 with shortcode (or without if missing)
+      function goToPage2(shortcode) {
+        const base = 'page2.html'; // change this to your page 2 path
+        if (shortcode) {
+          window.location.href = base + '?code=' + encodeURIComponent(shortcode);
+        } else {
+          window.location.href = base;
+        }
+      }
+
       if (fbclid && pixelId) {
         const originalHTML = joinBtn.innerHTML;
         joinBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Please wait...';
@@ -408,16 +277,22 @@ src="https://www.facebook.com/tr?id=1189785650199707&ev=PageView&noscript=1"
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          await response.json();
+          const resData = await response.json();
+          console.log('API Response:', resData);
           joinBtn.innerHTML = originalHTML;
           joinBtn.disabled = false;
-          window.location.href = 'https://t.me/club55ainavigatorbot?start=Track-' + response.shortcode;
+
+          // Pass shortcode to page 2
+          goToPage2(resData.code || null);
         } catch (error) {
+          console.error('API Error:', error);
           joinBtn.innerHTML = originalHTML;
           joinBtn.disabled = false;
+          goToPage2(null);
         }
       } else {
-        window.location.href = 'https://t.me/club55ainavigatorbot';
+        // No fbclid/pixel → still go to page 2 without code
+        goToPage2(null);
       }
     });
   })();
