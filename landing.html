@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>55Club · Unlock Access</title>
+<title>55Club · Premium Unlocked</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,271 +12,200 @@
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
 
   body {
-    background: radial-gradient(circle at 50% 0%, #2a0808 0%, #0d0202 70%);
+    background: #0f0b0b;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 16px;
-    overflow-x: hidden;
     color: #fff;
+    overflow: hidden;
   }
 
-  /* floating gold sparks */
-  body::before {
-    content:"";
+  /* confetti canvas */
+  #confettiCanvas {
     position: fixed;
     inset: 0;
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, rgba(255,215,0,0.7), transparent),
-      radial-gradient(2px 2px at 80% 20%, rgba(255,215,0,0.5), transparent),
-      radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,200,0,0.6), transparent),
-      radial-gradient(2px 2px at 30% 80%, rgba(255,255,255,0.5), transparent);
-    background-size: 200px 200px;
-    animation: sparkle 6s linear infinite;
     pointer-events: none;
-    opacity: 0.6;
-  }
-  @keyframes sparkle {
-    0% { background-position: 0 0; }
-    100% { background-position: 200px 200px; }
+    z-index: 1;
   }
 
   .card {
     width: 100%;
-    max-width: 420px;
-    background: linear-gradient(160deg, #1a0505 0%, #2c0a0a 100%);
-    border: 2px solid #ffb300;
-    border-radius: 30px;
-    padding: 28px 22px 26px;
+    max-width: 400px;
+    background: #171212;
+    border: 1px solid #2a2222;
+    border-radius: 24px;
+    padding: 34px 24px 28px;
     text-align: center;
     position: relative;
-    overflow: hidden;
-    box-shadow:
-      0 0 40px rgba(255,180,0,0.35),
-      0 0 100px rgba(255,60,0,0.25),
-      inset 0 0 30px rgba(255,150,0,0.08);
     z-index: 2;
   }
 
-  /* top shine */
-  .card::before {
-    content:"";
-    position:absolute;
-    top:-60%; left:-30%;
-    width:160%; height:160%;
-    background: radial-gradient(circle at 50% 20%, rgba(255,200,0,0.18), transparent 60%);
-    pointer-events:none;
-  }
-
-  .crown {
-    font-size: 2.2rem;
-    color: #ffd700;
-    text-shadow: 0 0 18px #ffb300, 0 0 40px #ff7b00;
-    animation: float 2.4s ease-in-out infinite;
-    position: relative;
-    z-index: 2;
-  }
-  @keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-
-  .logo-big {
+  /* logo */
+  .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #ffd700, #ff8f00);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-size: 2.4rem;
+    gap: 6px;
     font-weight: 900;
-    letter-spacing: -1px;
-    margin: 6px 0 4px;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 0 14px rgba(255,180,0,0.6));
+    font-size: 1.4rem;
+    color: #f5c451;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
   }
-  .logo-big small {
-    font-size: 0.9rem;
-    font-weight: 800;
-    letter-spacing: 4px;
+  .logo small {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    -webkit-text-fill-color: #ffd700;
-    color: #ffd700;
+    color: #f5c451;
+    opacity: 0.85;
+  }
+
+  /* success icon */
+  .success-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #1f2a1f;
+    border: 1px solid #2e4030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #4ade80;
   }
 
   .headline {
     font-size: 1.55rem;
-    font-weight: 900;
-    line-height: 1.2;
-    margin: 8px 0 4px;
-    position: relative;
-    z-index: 2;
-    text-shadow: 0 0 16px rgba(255,180,0,0.5);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
   }
-  .headline span {
-    background: linear-gradient(135deg, #fff2b0, #ffb300);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  .headline span { color: #f5c451; }
 
   .sub {
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: #ffd9a0;
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 2;
+    font-size: 0.9rem;
+    color: #a89e9e;
+    line-height: 1.5;
+    margin-bottom: 6px;
   }
 
-  /* prize / result rows */
-  .results {
-    background: rgba(0,0,0,0.45);
-    border: 1px solid rgba(255,200,0,0.35);
-    border-radius: 18px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 2;
-    text-align: left;
-  }
-  .results-title {
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #ffb300;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .res-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Courier New', monospace;
-    font-weight: 800;
-    font-size: 0.95rem;
-    padding: 5px 0;
-    border-bottom: 1px dashed rgba(255,200,0,0.12);
-  }
-  .res-row:last-child { border-bottom: none; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: #00e676; box-shadow: 0 0 10px #00e676; }
-  .dot.purple { background: #b777ff; box-shadow: 0 0 10px #b777ff; }
-  .arrow { margin-left: auto; color: #ffb300; }
-
-  .premium-badge {
+  .urgency {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: linear-gradient(135deg, #4a148c, #7b1fa2);
-    border: 1px solid #b777ff;
+    background: #241616;
+    border: 1px solid #3a2020;
     border-radius: 40px;
-    padding: 6px 14px;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: #e6c6ff;
-    margin-bottom: 16px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 0 18px rgba(183,119,255,0.45);
+    padding: 7px 16px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #ff8a8a;
+    letter-spacing: 0.4px;
+    margin: 14px 0 22px;
+  }
+  .urgency i { font-size: 0.72rem; }
+
+  .steps {
+    text-align: left;
+    background: #1c1616;
+    border: 1px solid #2a2222;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #c9bfbf;
+    padding: 6px 0;
+  }
+  .step i {
+    color: #f5c451;
+    font-size: 0.78rem;
+    margin-top: 3px;
   }
 
   .btn {
     width: 100%;
-    background: linear-gradient(135deg, #ffd700 0%, #ff8f00 100%);
-    color: #1a0505;
+    background: #f5c451;
+    color: #1a1414;
     border: none;
-    border-radius: 60px;
-    padding: 17px 20px;
-    font-size: 1.1rem;
-    font-weight: 900;
-    letter-spacing: 0.3px;
+    border-radius: 14px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 10px 28px rgba(255,150,0,0.55), 0 0 0 2px rgba(255,255,255,0.25) inset;
-    transition: transform 0.12s, box-shadow 0.12s;
-    animation: btnPulse 1.6s infinite;
+    gap: 9px;
+    transition: opacity 0.15s, transform 0.15s;
   }
-  @keyframes btnPulse {
-    0%,100% { box-shadow: 0 10px 28px rgba(255,150,0,0.55), 0 0 0 2px rgba(255,255,255,0.25) inset; }
-    50% { box-shadow: 0 10px 36px rgba(255,200,0,0.9), 0 0 0 2px rgba(255,255,255,0.35) inset; }
-  }
-  .btn:active { transform: scale(0.97); }
-
-  .trust {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 16px;
-    font-size: 0.66rem;
-    color: #b9a7a7;
-    position: relative;
-    z-index: 2;
-  }
-  .trust span { display: inline-flex; align-items: center; gap: 4px; }
-  .trust i { color: #ffb300; }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn i { font-size: 0.95rem; }
 
   .status-msg {
     margin-top: 12px;
     font-size: 0.72rem;
-    color: #ffd9a0;
+    color: #8c8282;
     min-height: 16px;
-    position: relative;
-    z-index: 2;
   }
+
+  .footer {
+    margin-top: 18px;
+    font-size: 0.68rem;
+    color: #6b6262;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  .footer span { display: inline-flex; align-items: center; gap: 4px; }
+  .footer i { color: #f5c451; font-size: 0.65rem; }
 </style>
 </head>
 <body>
 
+  <canvas id="confettiCanvas"></canvas>
+
   <div class="card">
-    <div class="crown"><i class="fa-solid fa-crown"></i></div>
 
-    <div class="logo-big">
-      55 <small>Club</small>
+    <div class="logo">55 <small>Club</small></div>
+
+    <div class="success-icon">
+      <i class="fa-solid fa-check"></i>
     </div>
 
-    <div class="headline">
-      Unlock <span>Premium Access</span>
-    </div>
-    <div class="sub">Your exclusive AI Navigator is ready 🚀</div>
+    <div class="headline">Your Free Premium<br><span>is Unlocked!</span></div>
+    <div class="sub">Your exclusive AI Navigator access is ready. Claim it now before it expires.</div>
 
-    <div class="results">
-      <div class="results-title">
-        <i class="fa-solid fa-chart-simple"></i> Last 5 Results
-      </div>
-      <div class="res-row"><span class="dot"></span> 0702 <span class="arrow">→</span></div>
-      <div class="res-row"><span class="dot"></span> 0701 <span class="arrow">→</span></div>
-      <div class="res-row"><span class="dot"></span> 0700 <span class="arrow">→</span></div>
-      <div class="res-row"><span class="dot purple"></span> 0699 <span class="arrow">→</span></div>
-      <div class="res-row"><span class="dot"></span> 0698 <span class="arrow">→</span></div>
+    <div class="urgency">
+      <i class="fa-solid fa-bolt"></i> CLAIM IT FAST — LIMITED TIME
     </div>
 
-    <div class="premium-badge">
-      <i class="fa-solid fa-gem"></i> EXCLUSIVE PREMIUM ACCESS
+    <div class="steps">
+      <div class="step"><i class="fa-solid fa-check"></i> Tap the button below</div>
+      <div class="step"><i class="fa-solid fa-check"></i> Telegram will open automatically</div>
+      <div class="step"><i class="fa-solid fa-check"></i> Press <strong style="color:#f5c451;">Start</strong> inside the bot to claim</div>
     </div>
 
     <button class="btn" id="openBtn">
-      <i class="fa-brands fa-telegram"></i> Open Telegram Bot
+      <i class="fa-brands fa-telegram"></i> Claim Now on Telegram
     </button>
 
-    <div class="trust">
+    <div class="status-msg" id="statusMsg"></div>
+
+    <div class="footer">
       <span><i class="fa-solid fa-bolt"></i> Fast</span>
       <span><i class="fa-solid fa-shield-halved"></i> Safe</span>
       <span><i class="fa-solid fa-robot"></i> Smart</span>
     </div>
 
-    <div class="status-msg" id="statusMsg"></div>
   </div>
 
 <script>
@@ -294,12 +223,10 @@
 
     let opened = false;
 
-    // ---------- Try direct Telegram app open first, fallback to web ----------
     function openTelegram() {
       opened = false;
       statusMsg.textContent = 'Opening Telegram...';
 
-      // Attempt deep link (app)
       const t = setTimeout(() => {
         if (!opened) {
           statusMsg.textContent = 'App not found — opening Telegram web...';
@@ -307,7 +234,6 @@
         }
       }, 2500);
 
-      // If page becomes hidden, app opened successfully
       function onHide() {
         if (document.hidden) {
           opened = true;
@@ -316,17 +242,94 @@
       }
       document.addEventListener('visibilitychange', onHide, { once: true });
 
-      // Trigger deep link
       window.location.href = appUrl;
     }
 
-    // Button click
     openBtn.addEventListener('click', openTelegram);
 
-    // Auto-attempt on load too (after tiny delay so page paints first)
-    setTimeout(() => {
-      openTelegram();
-    }, 500);
+    // ---------- CONFETTI ----------
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#f5c451', '#4ade80', '#ff8a8a', '#ffffff', '#ffd700'];
+    const pieces = [];
+    const COUNT = 120;
+
+    for (let i = 0; i < COUNT; i++) {
+      pieces.push({
+        x: Math.random() * W,
+        y: Math.random() * H - H,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 1.5 + Math.random() * 2.5,
+        speedX: -1 + Math.random() * 2,
+        rot: Math.random() * Math.PI,
+        rotSpeed: -0.1 + Math.random() * 0.2,
+        sway: Math.random() * 2
+      });
+    }
+
+    let start = null;
+    const DURATION = 4000; // 4 seconds
+
+    function draw(ts) {
+      if (!start) start = ts;
+      const elapsed = ts - start;
+
+      ctx.clearRect(0, 0, W, H);
+
+      pieces.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin((p.y + p.sway) * 0.02) * 0.6;
+        p.rot += p.rotSpeed;
+
+        if (p.y > H + 20) {
+          p.y = -20;
+          p.x = Math.random() * W;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      if (elapsed < DURATION) {
+        requestAnimationFrame(draw);
+      } else {
+        // fade out
+        let alpha = 1;
+        const fade = () => {
+          alpha -= 0.05;
+          ctx.clearRect(0, 0, W, H);
+          pieces.forEach(p => {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rot += p.rotSpeed;
+            ctx.save();
+            ctx.globalAlpha = Math.max(alpha, 0);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          if (alpha > 0) requestAnimationFrame(fade);
+        };
+        fade();
+      }
+    }
+
+    requestAnimationFrame(draw);
   })();
 </script>
 </body>
